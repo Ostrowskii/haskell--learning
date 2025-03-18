@@ -2,12 +2,6 @@ data Path = L Path | R Path | E deriving Show
 
 data Tree = Node Tree Tree | Leaf Int deriving Show 
 
-caminho :: Path 
-caminho = (L(R(L(R(E)))))
-caminh2 :: Path 
-caminh2 = (R(L(R(L(E)))))
-caminh3 :: Path 
-caminh3 = (L(L(L(R(R(R(R(R(L(R(L(R(L(R(L(E))))))))))))))))
 
 --arvore perfeita de 4 valores
 caminho1 :: Path 
@@ -66,26 +60,18 @@ zarvore2 = Node
                     (Node(Leaf 7) (Leaf 8))
                 )
                 
--- 11:31
 walk :: Path -> Tree -> Tree
 walk (L p) (Node a b) = walk p a
 walk (R p) (Node a b) = walk p b
 walk p     tree       = tree
 
---ri = recebe informação e retorna... path? leaf? tree? 
--- ricaminho :: Path -> Tree -> Path
--- ricaminho   caminho  zarvore = revertecaminho caminho E
 
 rileaf :: [Path] -> Tree -> [Tree]
 rileaf caminhos zarvore = map (\c -> walk (revertecaminho c E) zarvore) caminhos
--- ritree :: Tree    -> [Tree]
--- ritree   zarvore = [(rileaf caminho1 zarvore), (rileaf caminho2 zarvore), (rileaf caminho3 zarvore), (rileaf caminho4 zarvore)]
 
 ritree :: Tree -> [Tree]
 ritree zarvore = rileaf suposicao zarvore
     
-    
-
 
 -- data Path = L Path | R Path | E deriving Show
 
@@ -113,12 +99,9 @@ revertecaminho  (R restocaminho)     a           = revertecaminho restocaminho (
 
 --lixinho
 
--- tc :: Tree -> Int
--- tc :: (Node a b)
-
--- rc :: Path -> Path -> Path
--- rc
-
-
--- todoscaminhos Node a b = todoscaminhos a todoscaminhos b
--- todoscaminhos Leaf numero = numero
+caminho :: Path 
+caminho = (L(R(L(R(E)))))
+caminh2 :: Path 
+caminh2 = (R(L(R(L(E)))))
+caminh3 :: Path 
+caminh3 = (L(L(L(R(R(R(R(R(L(R(L(R(L(R(L(E))))))))))))))))
