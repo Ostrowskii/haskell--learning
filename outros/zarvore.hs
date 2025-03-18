@@ -23,6 +23,9 @@ caminho4 :: Path
 caminho4 = R (R E)
 
 --arvore perfeita de 8 caminhos
+suposicao :: [Path]
+suposicao = [caminhoo1, caminhoo2, caminhoo3, caminhoo4, caminhoo5, caminhoo6, caminhoo7, caminhoo8]
+
 caminhoo1 :: Path 
 caminhoo1 = L (L (L E))
 
@@ -73,23 +76,15 @@ walk p     tree       = tree
 -- ricaminho :: Path -> Tree -> Path
 -- ricaminho   caminho  zarvore = revertecaminho caminho E
 
-rileaf :: Path -> Tree -> Tree
-rileaf   caminho  zarvore = walk (revertecaminho caminho (E)) zarvore
-
+rileaf :: [Path] -> Tree -> [Tree]
+rileaf caminhos zarvore = map (\c -> walk (revertecaminho c E) zarvore) caminhos
 -- ritree :: Tree    -> [Tree]
 -- ritree   zarvore = [(rileaf caminho1 zarvore), (rileaf caminho2 zarvore), (rileaf caminho3 zarvore), (rileaf caminho4 zarvore)]
 
--- ritree :: Tree -> [Int]
--- ritree zarvore = 
---     [ rileaf (todoscaminhos zarvore2 ) zarvore2
-    -- , rileaf caminhoo2 zarvore2
-    -- , rileaf caminhoo3 zarvore2
-    -- , rileaf caminhoo4 zarvore2
-    -- , rileaf caminhoo5 zarvore2
-    -- , rileaf caminhoo6 zarvore2
-    -- , rileaf caminhoo7 zarvore2
-    -- , rileaf caminhoo8 zarvore2
-    -- ]
+ritree :: Tree -> [Tree]
+ritree zarvore = rileaf suposicao zarvore
+    
+    
 
 
 -- data Path = L Path | R Path | E deriving Show
@@ -97,9 +92,9 @@ rileaf   caminho  zarvore = walk (revertecaminho caminho (E)) zarvore
 -- data Tree =   Node Tree Tree 
             -- | Leaf Int deriving Show 
 
-todoscaminhos :: Tree -> [Int]
-todoscaminhos (Leaf n) = [n]
-todoscaminhos (Node a b) = todoscaminhos a ++ todoscaminhos b
+treeToInt :: Tree -> [Int]
+treeToInt (Leaf n) = [n]
+treeToInt (Node a b) = treeToInt a ++ treeToInt b
 
 
 
@@ -109,6 +104,11 @@ revertecaminho  (L restocaminho)     a           = revertecaminho restocaminho (
 revertecaminho  (R restocaminho)     a           = revertecaminho restocaminho (R(a))
 
 
+
+
+-- todoscaminhos :: Tree        -> [Path]
+-- todoscaminhos  (Leaf n)       = [E]
+-- todoscaminhos  
 
 
 --lixinho
