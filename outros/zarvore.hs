@@ -88,6 +88,103 @@ zarvore32 = Node
         )
     )
 
+zarvore64 :: Tree
+zarvore64 = Node
+    (Node
+        (Node
+            (Node
+                (Node
+                    (Node (Leaf 1) (Leaf 2))
+                    (Node (Leaf 3) (Leaf 4))
+                )
+                (Node
+                    (Node (Leaf 5) (Leaf 6))
+                    (Node (Leaf 7) (Leaf 8))
+                )
+            )
+            (Node
+                (Node
+                    (Node (Leaf 9) (Leaf 10))
+                    (Node (Leaf 11) (Leaf 12))
+                )
+                (Node
+                    (Node (Leaf 13) (Leaf 14))
+                    (Node (Leaf 15) (Leaf 16))
+                )
+            )
+        )
+        (Node
+            (Node
+                (Node
+                    (Node (Leaf 17) (Leaf 18))
+                    (Node (Leaf 19) (Leaf 20))
+                )
+                (Node
+                    (Node (Leaf 21) (Leaf 22))
+                    (Node (Leaf 23) (Leaf 24))
+                )
+            )
+            (Node
+                (Node
+                    (Node (Leaf 25) (Leaf 26))
+                    (Node (Leaf 27) (Leaf 28))
+                )
+                (Node
+                    (Node (Leaf 29) (Leaf 30))
+                    (Node (Leaf 31) (Leaf 32))
+                )
+            )
+        )
+    )
+    (Node
+        (Node
+            (Node
+                (Node
+                    (Node (Leaf 33) (Leaf 34))
+                    (Node (Leaf 35) (Leaf 36))
+                )
+                (Node
+                    (Node (Leaf 37) (Leaf 38))
+                    (Node (Leaf 39) (Leaf 40))
+                )
+            )
+            (Node
+                (Node
+                    (Node (Leaf 41) (Leaf 42))
+                    (Node (Leaf 43) (Leaf 44))
+                )
+                (Node
+                    (Node (Leaf 45) (Leaf 46))
+                    (Node (Leaf 47) (Leaf 48))
+                )
+            )
+        )
+        (Node
+            (Node
+                (Node
+                    (Node (Leaf 49) (Leaf 50))
+                    (Node (Leaf 51) (Leaf 52))
+                )
+                (Node
+                    (Node (Leaf 53) (Leaf 54))
+                    (Node (Leaf 55) (Leaf 56))
+                )
+            )
+            (Node
+                (Node
+                    (Node (Leaf 57) (Leaf 58))
+                    (Node (Leaf 59) (Leaf 60))
+                )
+                (Node
+                    (Node (Leaf 61) (Leaf 62))
+                    (Node (Leaf 63) (Leaf 64))
+                )
+            )
+        )
+    )
+
+
+
 
 ----------------- # funções de fato que vão resolver o problema # -----------------
 
