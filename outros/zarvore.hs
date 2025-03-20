@@ -18,6 +18,76 @@ zarvore2 = Node
                     (Node(Leaf 7) (Leaf 8))
                 )
 
+zarvore3 :: Tree
+zarvore3 = Node
+                (Node
+                     (Node
+                          (Node (Leaf 1) (Leaf 2))
+                          (Node (Leaf 3) (Leaf 4))
+                     )
+                     (Node
+                          (Node (Leaf 5) (Leaf 6))
+                          (Node (Leaf 7) (Leaf 8))
+                     )
+                )
+                (Node
+                     (Node
+                          (Node (Leaf 9) (Leaf 10))
+                          (Node (Leaf 11) (Leaf 12))
+                     )
+                     (Node
+                          (Node (Leaf 13) (Leaf 14))
+                          (Node (Leaf 15) (Leaf 16))
+                     )
+                )
+
+zarvore32 :: Tree
+zarvore32 = Node
+    (Node
+        (Node
+            (Node
+                (Node (Leaf 1) (Leaf 2))
+                (Node (Leaf 3) (Leaf 4))
+            )
+            (Node
+                (Node (Leaf 5) (Leaf 6))
+                (Node (Leaf 7) (Leaf 8))
+            )
+        )
+        (Node
+            (Node
+                (Node (Leaf 9) (Leaf 10))
+                (Node (Leaf 11) (Leaf 12))
+            )
+            (Node
+                (Node (Leaf 13) (Leaf 14))
+                (Node (Leaf 15) (Leaf 16))
+            )
+        )
+    )
+    (Node
+        (Node
+            (Node
+                (Node (Leaf 17) (Leaf 18))
+                (Node (Leaf 19) (Leaf 20))
+            )
+            (Node
+                (Node (Leaf 21) (Leaf 22))
+                (Node (Leaf 23) (Leaf 24))
+            )
+        )
+        (Node
+            (Node
+                (Node (Leaf 25) (Leaf 26))
+                (Node (Leaf 27) (Leaf 28))
+            )
+            (Node
+                (Node (Leaf 29) (Leaf 30))
+                (Node (Leaf 31) (Leaf 32))
+            )
+        )
+    )
+
 
 ----------------- # funções de fato que vão resolver o problema # -----------------
 
@@ -47,22 +117,42 @@ todoscaminhos :: Tree -> [Path]
 todoscaminhos (Leaf _) = [E]
 todoscaminhos (Node left right) = map L (todoscaminhos left) ++ map R (todoscaminhos right)
 
+tci :: Tree -> [Path]
+tci (Leaf _) = [E]
+tci (Node left right) = map L (tci left) ++ map R (tci right)
+
+-- f :: 
+
 -------------------------- # resolução suprema # --------------------------
 -- vamos trocar [Path] por Tree pois vamos chamar uma função que retorna Tree e que usa [Path]
--- tc = todos os caminhos
-tc :: Tree -> [Path]
-tc (Leaf _) = [E]
-tc (Node left right) = map L (tc left) ++ map R (tc right)
 
 
+--recebe tree e retorna ela embaralhada
+f :: Tree               -> Tree 
+f    (Leaf x)            = Leaf x
+f    (Node left right)   = ff left right
 
 
-
+ff :: Tree                     -> Tree                  -> Tree
+ff    (Node (Leaf a)(Leaf b))  (Node (Leaf c)(Leaf d))  = Node(Node (Leaf a)(Leaf c))(Node (Leaf b)(Leaf d))
+ff    (Node (Node a aa)(Node b bb))  (Node (Node c cc)(Node d dd))  = Node (ff (Node a b)(Node c d))(ff (Node aa bb)(Node cc dd))
+                                                                        
 ------------------------------ # lixinhos # ------------------------------
--- data Path = L Path | R Path | E deriving Show
 
 -- data Tree =   Node Tree Tree 
             -- | Leaf Int deriving Show 
+
+
+
+-- ff    (Node (Leaf a)(Leaf b))  (Node (Leaf c)(Leaf d))  = Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d))
+
+
+
+
+
+
+
+-- data Path = L Path | R Path | E deriving Show
 
 
 -- função necessaria para chamar função com mais variaveis
@@ -91,4 +181,8 @@ caminh3 :: Path
 caminh3 = (L(L(L(R(R(R(R(R(L(R(L(R(L(R(L(E))))))))))))))))
 
 --lixinho
+-- tc = todos os caminhos
+-- tc :: Tree -> [Path]
+-- tc (Leaf _) = [E]
+-- tc (Node left right) = map L (tc left) ++ map R (tc right)
 
