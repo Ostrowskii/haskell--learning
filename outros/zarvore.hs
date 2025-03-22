@@ -1,21 +1,21 @@
 data Path = L Path | R Path | E deriving Show
 
-data Tree = Node Tree Tree | Leaf Int deriving Show 
+data Tree = Node Tree Tree | Leaf Int deriving Show
 
 
 --variaveis de zarvores para não perder tempo
 zarvore :: Tree
-zarvore = Node(Node(Leaf 1) (Leaf 2)) (Node(Leaf 3) (Leaf 4))
+zarvore = Node (Node (Leaf 1) (Leaf 2)) (Node (Leaf 3) (Leaf 4))
 
 zarvore2 :: Tree
 zarvore2 = Node
                 (Node
-                     (Node(Leaf 1) (Leaf 2)) 
-                     (Node(Leaf 3) (Leaf 4))
+                     (Node (Leaf 1) (Leaf 2))
+                     (Node (Leaf 3) (Leaf 4))
                 )
                 (Node
-                    (Node(Leaf 5) (Leaf 6)) 
-                    (Node(Leaf 7) (Leaf 8))
+                    (Node (Leaf 5) (Leaf 6))
+                    (Node (Leaf 7) (Leaf 8))
                 )
 
 zarvore3 :: Tree
@@ -200,8 +200,8 @@ rileaf caminhos zarvore = map (\c -> walk (revertecaminho c E) zarvore) caminhos
 --não será necessario provavelmente
 revertecaminho :: Path         -> Path           -> Path
 revertecaminho         E             a           = a
-revertecaminho  (L restocaminho)     a           = revertecaminho restocaminho (L(a))
-revertecaminho  (R restocaminho)     a           = revertecaminho restocaminho (R(a))
+revertecaminho  (L restocaminho)     a           = revertecaminho restocaminho (L (a))
+revertecaminho  (R restocaminho)     a           = revertecaminho restocaminho (R (a))
 
 walk :: Path -> Tree -> Tree
 walk (L p) (Node a b) = walk p a
@@ -225,15 +225,87 @@ tci (Node left right) = map L (tci left) ++ map R (tci right)
 
 
 --recebe tree e retorna ela embaralhada
-f :: Tree               -> Tree 
-f    (Leaf x)            = Leaf x
-f    (Node left right)   = ff left right
+-- f :: Tree                        -> Tree 
+-- f    (Leaf x)                     = Leaf x --1
+-- f    (Node (Leaf a)(Leaf b))      = Node (Leaf a)(Leaf b)--2
+-- f    (Node  a b)           = ff (Node a b)
 
 
-ff :: Tree                     -> Tree                  -> Tree
-ff    (Node (Leaf a)(Leaf b))  (Node (Leaf c)(Leaf d))  = Node(Node (Leaf a)(Leaf c))(Node (Leaf b)(Leaf d))
-ff    (Node (Node a aa)(Node b bb))  (Node (Node c cc)(Node d dd))  = Node (ff (Node a b)(Node c d))(ff (Node aa bb)(Node cc dd))
-                                                                        
+
+-- ff :: Tree   -> Tree     
+
+--essas duas primeiras é com finais de leaf... uma para 4 x 4 x4 x4 e outro para 8 x4x4x4 tendeu? e dai o outro tem q ser para cortar os ramos em menores que se encaixem nesses                                                                        -> Tree
+-- vai cair para 8 32 128 ... e multiplicando por 4 assim por diante
+-- ff    (Node(Node(Node (Leaf a) (Leaf aa))(Node (Leaf b) (Leaf bb)))(Node(Node (Leaf c) (Leaf cc))(Node (Leaf d) (Leaf dd))))                       = (Node(Node(Node a c)(Node b d))(Node(Node aa cc)(Node bb dd)))
+-- vai cair para 4 16 64 256 ...
+-- ff    (Node(Node (Leaf a) (Leaf b))(Node (Leaf c) (Leaf d)))   = Node(Node (Leaf a) (Leaf c))(Node (Leaf b) (Leaf d)) --4
+-- ff    (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))   = Node(Node (Leaf a)(Leaf c))(Node (Leaf b)(Leaf d)) --4
+-- ff    (Node(Node(Node (Node a1 a2) (Node a3 a4))(Node (Node a5 a6) (Node a7 a8)))(Node(Node (Node a9 a10) (Node a11 a12))(Node (Node a13 a14) (Node a15 a16)))) 
+--     = Node(Node(Node (Node a1 a2) (Node a3 a4))(Node (Node a5 a6) (Node a7 a8)))(Node(Node (Node a9 a10) (Node a11 a12))(Node (Node a13 a14) (Node a15 a16)))
+
+
+
+-- ff (Node (Node (Node (Node (Leaf a1) (Leaf a2)) 
+--                       (Node (Leaf a3) (Leaf a4))) 
+--                (Node (Node (Leaf a5) (Leaf a6)) 
+--                       (Node (Leaf a7) (Leaf a8)))) 
+--         (Node (Node (Node (Leaf a9) (Leaf a10)) 
+--                       (Node (Leaf a11) (Leaf a12))) 
+--                (Node (Node (Leaf a13) (Leaf a14)) 
+--                       (Node (Leaf a15) (Leaf a16)))))  =
+
+
+
+-- data Tree =   Node Tree Tree 
+            -- | Leaf Int deriving Show 
+
+
+
+
+
+
+------------------- dps do excel ---------------
+fff :: Tree -> Tree
+fff    tree = invertecentro (organiza2 (organiza2 (organiza2 tree)))
+
+ffff :: Tree -> Tree
+ffff    tree = invertecentro (organiza2 (invertecentro (organiza2 (invertecentro tree))))
+
+tes1 :: Tree -> Tree
+tes1   tree = organiza2 (organiza2 tree)
+
+invertecentro :: Tree -> Tree
+invertecentro    (Node(Node a b)(Node c d))
+                = Node (Node a c) (Node b d)
+
+organiza2 :: Tree -> Tree
+organiza2   (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))
+            = invertecentro (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))
+
+organiza2   (Node(Node (Node a1 a2)(Node a3 a4))(Node (Node a5 a6)(Node a7 a8)))
+            = Node (organiza2 (Node (Node a1 a3) (Node a5 a7))) (organiza2 (Node (Node a2 a4) (Node a6 a8)))
+
+organiza4 :: Tree -> Tree
+organiza4   (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))
+            = invertecentro (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))
+organiza4   (Node(Node (Node (Node a1 a2) (Node a3 a4))(Node (Node a5 a6) (Node a7 a8)))(Node (Node (Node a9 a10) (Node a11 a12))(Node (Node a13 a14) (Node a15 a16))))
+            = Node (organiza4 (Node (Node (Node a1 a5) (Node a9 a13)) (Node (Node a2 a6) (Node a10 a14)))) (organiza4 (Node (Node (Node a3 a7) (Node a11 a15)) (Node (Node a4 a8) (Node a12 a16))))
+
+
+
+
+
+
+
+-- ff    (Node (Leaf a)(Leaf b))  (Node (Leaf c)(Leaf d))  = Node(Node (Leaf a)(Leaf c))(Node (Leaf b)(Leaf d))
+-- ff    (Node (Node a aa)(Node b bb))  (Node (Node c cc)(Node d dd))  = Node (ff (Node a b)(Node c d))(ff (Node aa bb)(Node cc dd))
+-- ff   ( Node(Node (Node a aa)(Node b bb))  (Node (Node c cc)(Node d dd)))
+
+
+
+
+
+
 ------------------------------ # lixinhos # ------------------------------
 
 -- data Tree =   Node Tree Tree 
@@ -270,12 +342,12 @@ treeToInt :: Tree -> [Int]
 treeToInt (Leaf n) = [n]
 treeToInt (Node a b) = treeToInt a ++ treeToInt b
 
-caminho :: Path 
-caminho = (L(R(L(R(E)))))
-caminh2 :: Path 
-caminh2 = (R(L(R(L(E)))))
-caminh3 :: Path 
-caminh3 = (L(L(L(R(R(R(R(R(L(R(L(R(L(R(L(E))))))))))))))))
+caminho :: Path
+caminho = (L (R (L (R (E)))))
+caminh2 :: Path
+caminh2 = (R (L (R (L (E)))))
+caminh3 :: Path
+caminh3 = (L (L (L (R (R (R (R (R (L (R (L (R (L (R (L (E))))))))))))))))
 
 --lixinho
 -- tc = todos os caminhos
