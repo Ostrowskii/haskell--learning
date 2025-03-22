@@ -284,12 +284,18 @@ organiza2   (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))
 
 organiza2   (Node(Node (Node a1 a2)(Node a3 a4))(Node (Node a5 a6)(Node a7 a8)))
             = Node (organiza2 (Node (Node a1 a3) (Node a5 a7))) (organiza2 (Node (Node a2 a4) (Node a6 a8)))
-
+--caso seja >= 16. se encaixa para 16 32 64 etc
 organiza4 :: Tree -> Tree
-organiza4   (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))
-            = invertecentro (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))
 organiza4   (Node(Node (Node (Node a1 a2) (Node a3 a4))(Node (Node a5 a6) (Node a7 a8)))(Node (Node (Node a9 a10) (Node a11 a12))(Node (Node a13 a14) (Node a15 a16))))
             = Node (organiza4 (Node (Node (Node a1 a5) (Node a9 a13)) (Node (Node a2 a6) (Node a10 a14)))) (organiza4 (Node (Node (Node a3 a7) (Node a11 a15)) (Node (Node a4 a8) (Node a12 a16))))
+--caso seja 8
+organiza4   (Node(Node(Node (Leaf a1)(Leaf a2))(Node (Leaf a3)(Leaf a4)))(Node(Node (Leaf a5)(Leaf a6))(Node (Leaf a7)(Leaf a8))))
+            = Node(Node(Node (Leaf a1)(Leaf a3))(Node (Leaf a5)(Leaf a7)))(Node(Node (Leaf a2)(Leaf a4))(Node (Leaf a6)(Leaf a8)))
+--caso seja 4
+-- organiza4   (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))
+--             = invertecentro (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))
+-- --debugging
+-- organiza4   tree = tree
 
 
 
