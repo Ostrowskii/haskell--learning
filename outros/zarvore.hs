@@ -4,11 +4,11 @@ data Tree = Node Tree Tree | Leaf Int deriving Show
 
 
 --variaveis de zarvores para não perder tempo
-zarvore :: Tree
-zarvore = Node (Node (Leaf 1) (Leaf 2)) (Node (Leaf 3) (Leaf 4))
+z4 :: Tree
+z4 = Node (Node (Leaf 1) (Leaf 2)) (Node (Leaf 3) (Leaf 4))
 
-zarvore2 :: Tree
-zarvore2 = Node
+z8 :: Tree
+z8 = Node
                 (Node
                      (Node (Leaf 1) (Leaf 2))
                      (Node (Leaf 3) (Leaf 4))
@@ -18,8 +18,8 @@ zarvore2 = Node
                     (Node (Leaf 7) (Leaf 8))
                 )
 
-zarvore3 :: Tree
-zarvore3 = Node
+z16 :: Tree
+z16 = Node
                 (Node
                      (Node
                           (Node (Leaf 1) (Leaf 2))
@@ -41,8 +41,8 @@ zarvore3 = Node
                      )
                 )
 
-zarvore32 :: Tree
-zarvore32 = Node
+z32 :: Tree
+z32 = Node
     (Node
         (Node
             (Node
@@ -88,8 +88,8 @@ zarvore32 = Node
         )
     )
 
-zarvore64 :: Tree
-zarvore64 = Node
+z64 :: Tree
+z64 = Node
     (Node
         (Node
             (Node
@@ -190,8 +190,8 @@ zarvore64 = Node
 
 
 --função para não ter que digitar tudo no terminal
-ritree :: Tree -> [Tree]
-ritree zarvore = rileaf (todoscaminhos zarvore) zarvore
+r :: Tree -> [Tree]
+r zarvore = rileaf (todoscaminhos zarvore) zarvore
 
 --função que dado uma [path], ele retorna os valores para cada path da lista
 rileaf :: [Path] -> Tree -> [Tree]
@@ -272,7 +272,7 @@ ffff :: Tree -> Tree
 ffff    tree = invertecentro (organiza2 (invertecentro (organiza2 (invertecentro tree))))
 
 tes1 :: Tree -> Tree
-tes1   tree = organiza2 (organiza2 tree)
+tes1   tree = organiza4 (organiza2 tree)
 
 invertecentro :: Tree -> Tree
 invertecentro    (Node(Node a b)(Node c d))
@@ -290,7 +290,7 @@ organiza4   (Node(Node (Node (Node a1 a2) (Node a3 a4))(Node (Node a5 a6) (Node 
             = Node (organiza4 (Node (Node (Node a1 a5) (Node a9 a13)) (Node (Node a2 a6) (Node a10 a14)))) (organiza4 (Node (Node (Node a3 a7) (Node a11 a15)) (Node (Node a4 a8) (Node a12 a16))))
 --caso seja 8
 organiza4   (Node(Node(Node (Leaf a1)(Leaf a2))(Node (Leaf a3)(Leaf a4)))(Node(Node (Leaf a5)(Leaf a6))(Node (Leaf a7)(Leaf a8))))
-            = Node(Node(Node (Leaf a1)(Leaf a3))(Node (Leaf a5)(Leaf a7)))(Node(Node (Leaf a2)(Leaf a4))(Node (Leaf a6)(Leaf a8)))
+            = Node(Node(Node (Leaf a1)(Leaf a5))(Node (Leaf a3)(Leaf a7)))(Node(Node (Leaf a2)(Leaf a6))(Node (Leaf a4)(Leaf a8)))
 --caso seja 4
 -- organiza4   (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))
 --             = invertecentro (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))
