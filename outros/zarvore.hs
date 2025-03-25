@@ -352,7 +352,7 @@ entraf :: Tree                                                        -> Tree
 -- inverte centro de uma arvore de 4 valores
 entraf    (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))        = Node(Node (Leaf a)(Leaf c))(Node (Leaf b)(Leaf d))
 --
-entraf    (Node (Node a b)  (Node aa bb) )                           = Node (centroinvertido (entraf a) (entraf b)) (centroinvertido (entraf aa) (entraf bb)) 
+entraf    (Node (Node a b)  (Node aa bb) )                           = centroinvertido (entraf a) (entraf b)
 -- entraf    (Node a  b )                            = entraf  (centroinvertido a b)
 -- entraf   a =a
 
