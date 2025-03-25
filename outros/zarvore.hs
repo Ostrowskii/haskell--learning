@@ -350,14 +350,25 @@ organiza2   (Node(Node (Node a1 a2)(Node a3 a4))(Node (Node a5 a6)(Node a7 a8)))
 --z8 = Node (Node (Node (Leaf 1) (Leaf 3)) (Node (Leaf 2) (Leaf 4))) (Node (Node (Leaf 5) (Leaf 7)) (Node (Leaf 6) (Leaf 8)))
 entraf :: Tree                                                        -> Tree 
 entraf    (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))        = Node(Node (Leaf a)(Leaf c))(Node (Leaf b)(Leaf d))
+-- entraf    (Node a b)                                                  = Node (centroinvertido (entraf a) (entraf b)) 
 entraf    (Node a b)                                                  = centroinvertido (entraf a) (entraf b)
+entraf   a =a
 
+centroinvertido :: Tree                                -> Tree                               -> Tree 
+centroinvertido    (Node (Leaf a) (Leaf b))            (Node (Leaf c) (Leaf d))               =  Node     (Node (Leaf a)    (Leaf b))        (Node  (Leaf c) (Leaf d))
+centroinvertido    (Node (Node a b)  (Node aa bb) )    (Node (Node c d) (Node cc dd) )        =  Node     (Node (Node  a b) (Node  c d))     (Node  (Node  aa bb)(Node  cc dd))
+-- centroinvertido2   (Node  _ (Node a b) )    (Node  _ (Node c d) )                          =  Node     (Node (entraf a)  (entraf c))      (Node  (entraf b) (entraf d))
 
-centroinvertido :: Tree          -> Tree            -> Tree 
-centroinvertido    (Node a b)    (Node c d)        =  Node(Node a c)(Node b d)
+-- centroinvertido2 :: Tree          -> Tree            -> Tree 
+-- centroinvertido2     (Node (Leaf a) (Leaf b))   (Node (Leaf c) (Leaf d)) = Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))
+-- centroinvertido2    (Node (Node a b) _ )    (Node (Node c d) _ )        =  Node(entraf (Node  a c))(entraf (Node  b d))
+
 
 
 ------------------------------ # lixinhos # ------------------------------
+-- centroinvertido2  (Node  (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))  = Node (Node(Leaf a) (Leaf b))  (Node(Leaf c) (Leaf d))
+-- centroinvertido  (Node  (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))  = Node (Node(Leaf a) (Leaf b))  (Node(Leaf c) (Leaf d))
+-- centroinvertido2     a              b                        = Node a b
 
 -- data Tree =   Node Tree Tree 
             -- | Leaf Int deriving Show 
