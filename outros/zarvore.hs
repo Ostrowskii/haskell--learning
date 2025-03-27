@@ -310,29 +310,33 @@ tci (Node left right) = map L (tci left) ++ map R (tci right)
 
 
 
-
-
+f :: Tree -> Tree
+f    (Node a b) = Node (v a) (v b)
+f    tree = tree
 
 --v de vitoria
 v :: Tree -> Tree 
-v    (Node (Node a b)  (Node aa bb) )  = Node  (e(Node  a  b)) (e(Node  aa bb))
+
+-- v    (Node (Node a b)  (Node aa bb) )  = e(Node (Node a b)  (Node aa bb))
+v tree = f(e tree)
 -- v    (Node (Node a b)  (Node aa bb) ) =  Node (e(Node a b)) (e(Node aa bb))
-v    t = t
+-- v    t = t
 
 --trabalhando aqui agora. novo recomeço u.u
 e :: Tree -> Tree
 -- e (Node a  b )     = v(invcentro (e a)  (e b))
-e (Node (Node a b)  (Node aa bb) )     = v(invcentro (e (Node a b))  (e (Node aa bb)))
+e (Node (Node a b)  (Node aa bb) )     = invcentro (e (Node a b))  (e (Node aa bb))
 e a = a
 
 
 
 invcentro :: Tree -> Tree -> Tree
 --inverte grupo de 4
-invcentro    (Node (Node a b) (Node aa bb) )    (Node (Node c d) (Node cc dd) )        =  Node     (Node (Node a b) (Node c d))     (Node  (Node  aa bb) (Node  cc dd))
+-- invcentro    (Node (Leaf a) (Leaf b))            (Node (Leaf c) (Leaf d))               =  Node     (Node (Leaf a)    (Leaf c))        (Node  (Leaf b) (Leaf d))
 --inverte qualquer tipo de grupo
-invcentro    (Node (Leaf a) (Leaf b))            (Node (Leaf c) (Leaf d))               =  Node     (Node (Leaf a)    (Leaf c))        (Node  (Leaf b) (Leaf d))
-invcentro    a       b     = Node a b
+-- invcentro    (Node (Node a b) (Node aa bb) )    (Node (Node c d) (Node cc dd) )        =  Node     (Node (Node a b) (Node c d))     (Node  (Node  aa bb) (Node  cc dd))
+invcentro    (Node a b )    (Node c d )        =  Node     (Node a c)     (Node  b d)
+-- invcentro    a       b     = Node a b
 
 
 
