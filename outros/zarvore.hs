@@ -291,6 +291,76 @@ tci (Node left right) = map L (tci left) ++ map R (tci right)
 
 
 ------------------- dps do excel ---------------
+
+--funçoes bemmmmmuteis e que separam esquerda direita
+--z8 = Node (Node (Node (Leaf 1) (Leaf 3)) (Node (Leaf 2) (Leaf 4))) (Node (Node (Leaf 5) (Leaf 7)) (Node (Leaf 6) (Leaf 8)))
+-- entraf :: Tree                                                        -> Tree
+-- -- inverte centro de uma arvore de 4 valores
+-- entraf    (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))        = Node (Node (Leaf a) (Leaf c)) (Node (Leaf b) (Leaf d))
+-- --
+-- entraf    (Node (Node a b)  (Node aa bb) )                           = centroinvertido (entraf a) (entraf b)
+-- -- entraf    (Node a  b )                            = entraf  (centroinvertido a b)
+-- -- entraf   a =a
+
+-- centroinvertido :: Tree                                -> Tree                               -> Tree
+-- centroinvertido    (Node (Leaf a) (Leaf b))            (Node (Leaf c) (Leaf d))               =  Node     (Node (Leaf a)    (Leaf b))        (Node  (Leaf c) (Leaf d))
+-- centroinvertido    (Node (Node a b)  (Node aa bb) )    (Node (Node c d) (Node cc dd) )        =  Node     (Node (Node  a b) (Node  c d))     (Node  (Node  aa bb) (Node  cc dd))
+-- centroinvertido    (Node a b)            (Node c d)               =  Node     (Node a b )        (Node  c d)
+-- centroinvertido a b = Node a b
+
+
+
+
+
+
+--v de vitoria
+v :: Tree -> Tree 
+v    (Node (Node a b)  (Node aa bb) )  = Node  (e(Node  a  b)) (e(Node  aa bb))
+-- v    (Node (Node a b)  (Node aa bb) ) =  Node (e(Node a b)) (e(Node aa bb))
+v    t = t
+
+--trabalhando aqui agora. novo recomeço u.u
+e :: Tree -> Tree
+-- e (Node a  b )     = v(invcentro (e a)  (e b))
+e (Node (Node a b)  (Node aa bb) )     = v(invcentro (e (Node a b))  (e (Node aa bb)))
+e a = a
+
+
+
+invcentro :: Tree -> Tree -> Tree
+--inverte grupo de 4
+invcentro    (Node (Node a b) (Node aa bb) )    (Node (Node c d) (Node cc dd) )        =  Node     (Node (Node a b) (Node c d))     (Node  (Node  aa bb) (Node  cc dd))
+--inverte qualquer tipo de grupo
+invcentro    (Node (Leaf a) (Leaf b))            (Node (Leaf c) (Leaf d))               =  Node     (Node (Leaf a)    (Leaf c))        (Node  (Leaf b) (Leaf d))
+invcentro    a       b     = Node a b
+
+
+
+
+
+------------------------------ # lixinhos # ------------------------------
+-- centroinvertido2   (Node  _ (Node a b) )    (Node  _ (Node c d) )                          =  Node     (Node (entraf a)  (entraf c))      (Node  (entraf b) (entraf d))
+-- centroinvertido2 :: Tree          -> Tree            -> Tree 
+-- centroinvertido2     (Node (Leaf a) (Leaf b))   (Node (Leaf c) (Leaf d)) = Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))
+-- centroinvertido2    (Node (Node a b) _ )    (Node (Node c d) _ )        =  Node(entraf (Node  a c))(entraf (Node  b d))
+-- centroinvertido2  (Node  (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))  = Node (Node(Leaf a) (Leaf b))  (Node(Leaf c) (Leaf d))
+-- centroinvertido  (Node  (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))  = Node (Node(Leaf a) (Leaf b))  (Node(Leaf c) (Leaf d))
+-- centroinvertido2     a              b                        = Node a b
+
+-- data Tree =   Node Tree Tree 
+            -- | Leaf Int deriving Show 
+
+
+
+-- ff    (Node (Leaf a)(Leaf b))  (Node (Leaf c)(Leaf d))  = Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d))
+
+
+-- f :: Tree                                -> Tree
+-- f    (Node (Leaf a)(Leaf b))             = Node (Leaf a) (Leaf b)
+-- f     (Node (Node a b)  (Node aa bb) )   = Node (Node (entraf a) (entraf b))  (Node (entraf aa) ( entraf bb))
+-- -- f     a = a
+
+
 -- fff :: Tree -> Tree
 -- fff    tree = invertecentro (organiza2 (organiza2 (organiza2 tree)))
 
@@ -344,79 +414,6 @@ organiza2   (Node(Node (Node a1 a2)(Node a3 a4))(Node (Node a5 a6)(Node a7 a8)))
 -- ip :: Tree                           -> Tree                -> Tree 
 -- ip    (Node (Leaf a) (Leaf b))       s           = Node (Leaf a) (Leaf b)
 -- ip    (Node a b)      (Node ta tb)       = Node (ip a ta) (ip b tb)
-
-
---funçoes bemmmmmuteis e que separam esquerda direita
---z8 = Node (Node (Node (Leaf 1) (Leaf 3)) (Node (Leaf 2) (Leaf 4))) (Node (Node (Leaf 5) (Leaf 7)) (Node (Leaf 6) (Leaf 8)))
-entraf :: Tree                                                        -> Tree
--- inverte centro de uma arvore de 4 valores
-entraf    (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d)))        = Node (Node (Leaf a) (Leaf c)) (Node (Leaf b) (Leaf d))
---
-entraf    (Node (Node a b)  (Node aa bb) )                           = centroinvertido (entraf a) (entraf b)
--- entraf    (Node a  b )                            = entraf  (centroinvertido a b)
--- entraf   a =a
-
-centroinvertido :: Tree                                -> Tree                               -> Tree
-centroinvertido    (Node (Leaf a) (Leaf b))            (Node (Leaf c) (Leaf d))               =  Node     (Node (Leaf a)    (Leaf b))        (Node  (Leaf c) (Leaf d))
-centroinvertido    (Node (Node a b)  (Node aa bb) )    (Node (Node c d) (Node cc dd) )        =  Node     (Node (Node  a b) (Node  c d))     (Node  (Node  aa bb) (Node  cc dd))
-centroinvertido    (Node a b)            (Node c d)               =  Node     (Node a b )        (Node  c d)
--- centroinvertido a b = Node a b
-
-f :: Tree                                -> Tree
-f    (Node (Leaf a)(Leaf b))             = Node (Leaf a) (Leaf b)
-f     (Node (Node a b)  (Node aa bb) )   = Node (Node (entraf a) (entraf b))  (Node (entraf aa) ( entraf bb))
--- f     a = a
-
-
---v de vitoria
-v :: Tree -> Tree 
-v    (Node (Node a b)  (Node aa bb) )  = Node  (e(Node  a  b)) (e(Node  aa bb))
--- v    (Node (Node a b)  (Node aa bb) ) =  Node (e(Node a b)) (e(Node aa bb))
-v    t = t
-
--- v    (Node a b) = e (Node (v a) (v b))
--- v    a =a
-
---trabalhando aqui agora. novo recomeço u.u
-e :: Tree -> Tree
--- e (Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d))) =  Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))
--- e (Node (Node a b)  (Node aa bb) )                     = invcentro(v (e (Node a b)))  (v(e (Node aa bb)))
-e (Node (Node a b)  (Node aa bb) )                     = v(invcentro (e (Node a b))  (e (Node aa bb)))
-
--- e (Node (Node a b)  (Node aa bb) )                     = invcentro (e (Node (a) b))  (e (Node aa bb))
-e a =a
-
-
-
-invcentro :: Tree -> Tree -> Tree
---inverte grupo de 4
-invcentro    (Node (Node a b)  (Node aa bb) )    (Node (Node c d) (Node cc dd) )        =  Node     (Node (Node  a b) (Node  c d))     (Node  (Node  aa bb) (Node  cc dd))
-invcentro    (Node (Leaf a) (Leaf b))            (Node (Leaf c) (Leaf d))               =  Node     (Node (Leaf a)    (Leaf c))        (Node  (Leaf b) (Leaf d))
---inverte qualquer tipo de grupo
--- invcentro    a       b     = a
-
-
-
-
-
------------------------------- # lixinhos # ------------------------------
--- centroinvertido2   (Node  _ (Node a b) )    (Node  _ (Node c d) )                          =  Node     (Node (entraf a)  (entraf c))      (Node  (entraf b) (entraf d))
--- centroinvertido2 :: Tree          -> Tree            -> Tree 
--- centroinvertido2     (Node (Leaf a) (Leaf b))   (Node (Leaf c) (Leaf d)) = Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))
--- centroinvertido2    (Node (Node a b) _ )    (Node (Node c d) _ )        =  Node(entraf (Node  a c))(entraf (Node  b d))
--- centroinvertido2  (Node  (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))  = Node (Node(Leaf a) (Leaf b))  (Node(Leaf c) (Leaf d))
--- centroinvertido  (Node  (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d))  = Node (Node(Leaf a) (Leaf b))  (Node(Leaf c) (Leaf d))
--- centroinvertido2     a              b                        = Node a b
-
--- data Tree =   Node Tree Tree 
-            -- | Leaf Int deriving Show 
-
-
-
--- ff    (Node (Leaf a)(Leaf b))  (Node (Leaf c)(Leaf d))  = Node(Node (Leaf a)(Leaf b))(Node (Leaf c)(Leaf d))
-
-
-
 
 
 
