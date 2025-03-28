@@ -185,23 +185,15 @@ invcentro    (Node a b )    (Node c d )        =  Node     (Node a c)     (Node 
 
 ------------------------------ # juntando # ------------------------------
 
--- ff :: Tree -> Tree
--- ff    (Node a b) = Node (vv a) (vv b)
--- ff    tree = tree
-
---v de vitoria
 vv :: Tree -> Tree 
 vv tree = invcentro2(invcentro2 tree (Leaf 1))(Leaf 2)
 
--- ee :: Tree -> Tree
--- ee (Node (Node a b)  (Node aa bb) )     = invcentro2 (ee (Node a b))  (ee (Node aa bb))
--- ee a = a
 
-invcentro2 :: Tree -> Tree -> Tree
-invcentro2    (Node a b )    (Node c d )        =  Node     (Node a c)     (Node  b d)
-invcentro2 (Node (Node a b)  (Node aa bb) )  (Leaf 1)  = invcentro2 (invcentro2 (Node a b) (Leaf 1) )  (invcentro2 (Node aa bb) (Leaf 1) )
-invcentro2  (Node a b) (Leaf 2)  = Node (vv a) (vv b) 
-invcentro2    a  _ = a
+invcentro2 :: Tree                                 -> Tree            -> Tree
+invcentro2  (Node a b )                            (Node c d )        =  Node     (Node a c)     (Node  b d)
+invcentro2  (Node (Node a b)  (Node aa bb) )       (Leaf 1)           = invcentro2 (invcentro2 (Node a b) (Leaf 1) )  (invcentro2 (Node aa bb) (Leaf 1) )
+invcentro2  (Node a b)                             (Leaf 2)           = Node (vv a) (vv b) 
+invcentro2   a                                     _                  = a
 
 
 ------------------------------ # lixinhos # ------------------------------
