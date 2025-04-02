@@ -19,14 +19,15 @@
 data Bits = O Bits | I Bits | E deriving (Show, Eq)
 
 fn :: Bits -> Bits -> Bits
-fn    (I a)    b    =  fn  a (exibeEpulanumero a b)
-fn    (O E)    b    =  zeraEmostrarestante b
+fn    (I a)    b    =    exibeEpulanumero a b
+fn    (O E)    b    =   (zeraEmostrarestante ( exibeEpulanumero E b))
+fn     E       b    =   b
 -- fn    (O E)
 
 exibeEpulanumero :: Bits     -> Bits        -> Bits
 exibeEpulanumero      a     (I b)           = I (exibeEpulanumero a b) 
-exibeEpulanumero      a     (O b)           = O E
--- exibeEpulanumero      a     (O b)           = O (fn a b)
+-- exibeEpulanumero      a     (O b)           = O E
+exibeEpulanumero      a     (O b)           = O (fn a b)
 
 zeraEmostrarestante :: Bits                 -> Bits 
 zeraEmostrarestante   (I b)  = zeraEmostrarestante b
@@ -52,6 +53,9 @@ main = do
   let y1 =                                             I (I (O     (I (I (O         (I (O         (O E))))))))
   print $ x0 == y0 && x1 == y1
 
+v0 :: Bits 
+v0  = (O E)
+
 
 v1 :: Bits 
 v1  = (I (O E)) 
@@ -67,5 +71,3 @@ v4  = (I (I (O     (I (I (O         (I (I (O       (O E))))))))))
 
 v5 :: Bits 
 v5  = (I (I ( I (I (O     (I (I (O         (I (I (O       (O E))))))))))))
-
-  -- fazer o mesmo desafio só que com numeros normais
