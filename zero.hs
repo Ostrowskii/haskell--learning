@@ -40,6 +40,27 @@ zeraEmostrarestante   (O b)  = (I (O b))
 
 
 
+
+funcaodalucyzinha :: Bits          -> Bits        -> Bits
+--                    POS           LISTA
+-- caso seja para substituir o numero atual por 0 e mostrar o restante e assim... finalizando a função
+-- o a representa que encontramos é a posição do numero que é para ser substituido por 0 e o valor de a (O E) significa que encontramos ele
+funcaodalucyzinha    (O E)         (I b)          =  funcaodalucyzinha (O E) b
+funcaodalucyzinha    (O E)         (O b)          =  I (O b)
+
+-- precisamos de uma situação em que caso a posição não seja (O E), ele exiba a sequentia de "I" na lista e diminua "I" na posição quando encontrar "O" na lista
+funcaodalucyzinha    (I a)         (O b)          = O (funcaodalucyzinha a b)
+funcaodalucyzinha    (I a)         (I b)          = I (funcaodalucyzinha (I a) b)
+
+
+
+-- a representa lista e b representa posição
+-- funcaodalucyzinha     a            (I a) = 
+-- funcaodalucyzinha     a            (O E)
+
+
+
+
 ------------------- # fim segunda versão # -------------------
 ------------------- # main com os testes # -------------------
 
@@ -48,7 +69,7 @@ main = do
   --                    10 = 1                            1            2                 3
   --                                                   s  n  t      s  n  n  t        s  n  n  n  t       não
   --                    n  t                           1  1  0      1  1  1  0        1  1  1  1  0        0
-  let x0 = fn          (I (O E))                      (I (I (O     (I (I (I (O       (I (I (I (I (O       (O E)))))))))))))
+  let x0 = funcaodalucyzinha          (I (O E))                      (I (I (O     (I (I (I (O       (I (I (I (I (O       (O E)))))))))))))
 
   --                                                   s  n  t      s  t              s  n  n  n  t
   let y0 =                                             I (I (O     (I (O             (I (I (I (I (O       (O E))))))))))
@@ -56,7 +77,7 @@ main = do
 
   --                     110 = 2                       s  n  t      s  n  t          s  n  t       não
   --                    n  n  t                        1  1  0      1  1  0          1  1  0        0
-  let x1 = fn          (I (I (O E)))                  (I (I (O     (I (I (O         (I (I (O       (O E))))))))))
+  let x1 = funcaodalucyzinha          (I (I (O E)))                  (I (I (O     (I (I (O         (I (I (O       (O E))))))))))
 
 
   --                                                   s  n  t      s  n  t          s  t          não 
@@ -64,7 +85,6 @@ main = do
   print $ x0 == y0 && x1 == y1
 
 ----------------- # fim main com os testes # -----------------
-
 ----------------------- # variaveis # -----------------------
 
 v0 :: Bits 
