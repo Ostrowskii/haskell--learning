@@ -18,6 +18,8 @@
 
 data Bits = O Bits | I Bits | E deriving (Show, Eq)
 
+
+-------------------- # primeira versão # --------------------
 fn :: Bits -> Bits -> Bits
 fn    (I a)    b    =    exibeEpulanumero a b
 fn    (O E)    b    =   (zeraEmostrarestante ( exibeEpulanumero E b))
@@ -32,6 +34,14 @@ exibeEpulanumero      a     (O b)           = O (fn a b)
 zeraEmostrarestante :: Bits                 -> Bits 
 zeraEmostrarestante   (I b)  = zeraEmostrarestante b
 zeraEmostrarestante   (O b)  = (I (O b))
+
+----------------- # fim da primeira versão # -----------------
+--------------------- # segunda versão # ---------------------
+
+
+
+------------------- # fim segunda versão # -------------------
+------------------- # main com os testes # -------------------
 
 main :: IO ()
 main = do
@@ -53,6 +63,10 @@ main = do
   let y1 =                                             I (I (O     (I (I (O         (I (O         (O E))))))))
   print $ x0 == y0 && x1 == y1
 
+----------------- # fim main com os testes # -----------------
+
+----------------------- # variaveis # -----------------------
+
 v0 :: Bits 
 v0  = (O E)
 
@@ -71,3 +85,4 @@ v4  = (I (I (O     (I (I (O         (I (I (O       (O E))))))))))
 
 v5 :: Bits 
 v5  = (I (I ( I (I (O     (I (I (O         (I (I (O       (O E))))))))))))
+--------------------- # fim variaveis # ---------------------
