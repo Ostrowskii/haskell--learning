@@ -19,13 +19,53 @@
 data Bits = O Bits | I Bits | E deriving (Show, Eq)
 
 fn :: Bits -> Bits -> Bits
+fn    (I a)    b    =  fn  a (exibeEpulanumero a b)
+fn    (O E)    b    =  zeraEmostrarestante b
+-- fn    (O E)
 
--- .?.
+exibeEpulanumero :: Bits     -> Bits        -> Bits
+exibeEpulanumero      a     (I b)           = I (exibeEpulanumero a b) 
+exibeEpulanumero      a     (O b)           = O E
+-- exibeEpulanumero      a     (O b)           = O (fn a b)
+
+zeraEmostrarestante :: Bits                 -> Bits 
+zeraEmostrarestante   (I b)  = zeraEmostrarestante b
+zeraEmostrarestante   (O b)  = (I (O b))
 
 main :: IO ()
 main = do
-  let x0 = fn (I (O E)) (I (I (O (I (I (I (O (I (I (I (I (O (O E)))))))))))))
-  let y0 = I (I (O (I (O (I (I (I (I (O (O E))))))))))
-  let x1 = fn (I (I (O E))) (I (I (O (I (I (O (I (I (O (O E))))))))))
-  let y1 = I (I (O (I (I (O (I (O (O E))))))))
+  --                    10 = 1                            1            2                 3
+  --                                                   s  n  t      s  n  n  t        s  n  n  n  t       não
+  --                    n  t                           1  1  0      1  1  1  0        1  1  1  1  0        0
+  let x0 = fn          (I (O E))                      (I (I (O     (I (I (I (O       (I (I (I (I (O       (O E)))))))))))))
+
+  --                                                   s  n  t      s  t              s  n  n  n  t
+  let y0 =                                             I (I (O     (I (O             (I (I (I (I (O       (O E))))))))))
+
+
+  --                     110 = 2                       s  n  t      s  n  t          s  n  t       não
+  --                    n  n  t                        1  1  0      1  1  0          1  1  0        0
+  let x1 = fn          (I (I (O E)))                  (I (I (O     (I (I (O         (I (I (O       (O E))))))))))
+
+
+  --                                                   s  n  t      s  n  t          s  t          não 
+  let y1 =                                             I (I (O     (I (I (O         (I (O         (O E))))))))
   print $ x0 == y0 && x1 == y1
+
+
+v1 :: Bits 
+v1  = (I (O E)) 
+
+v2 :: Bits 
+v2  = (I (I (O     (I (I (I (O       (I (I (I (I (O       (O E)))))))))))))
+
+v3 :: Bits 
+v3  =  (I (I (O E))) 
+
+v4 :: Bits 
+v4  = (I (I (O     (I (I (O         (I (I (O       (O E))))))))))
+
+v5 :: Bits 
+v5  = (I (I ( I (I (O     (I (I (O         (I (I (O       (O E))))))))))))
+
+  -- fazer o mesmo desafio só que com numeros normais
