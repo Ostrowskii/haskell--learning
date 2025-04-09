@@ -172,8 +172,8 @@ f    (Node a b) = Node (v a) (v b)
 f    tree = tree
 
 --v de vitoria
-v :: Tree -> Tree 
-v tree = f(e tree)
+v :: Tree -> Tree
+v tree = f (e tree)
 
 e :: Tree -> Tree
 e (Node (Node a b)  (Node aa bb) )     = invcentro (e (Node a b))  (e (Node aa bb))
@@ -182,17 +182,78 @@ e a = a
 invcentro :: Tree -> Tree -> Tree
 invcentro    (Node a b )    (Node c d )        =  Node     (Node a c)     (Node  b d)
 
+--------------------- # resolução 7 linhas 2 funções # ---------------------
 
------------------------------- # juntando # ------------------------------
+-- eic :: Tree                     -> Tree                    -> Tree
+-- --caso esteja 
+-- eic (Node (Leaf a) (Leaf b))    (Node (Leaf c) (Leaf d))   = Node (Node (Leaf a) (Leaf c)) (Node (Leaf b) (Leaf d))
 
-vv :: Tree -> Tree 
-vv tree = invcentro2(invcentro2 tree (Leaf 1))(Leaf 2)
+
+-- e2 :: Tree -> Tree
+-- e2 (Node (Node a b)  (Node aa bb) )     = invcentro (e (Node a b))  (e (Node aa bb))
+-- e2 a = a
+-- eic 
+-- eic
+-- m :: Tree           -> Tree
+-- m  (Node a b)        = Node (m (e a) ) (m (e b))
+-- m  tree              = tree
+
+
+
+-- preciso fazer uma função que pos si mesma 
+-- recebe uma arvore e  retorna ela mesma com posições impares remanejadas para serem as primeiras
+-- e posições pares ficam em ultima posição. 
+
+
+
+-- ip :: Tree                                                      -> Tree                                             -> Tree
+-- ip    (Node a b)                                                   (Node c d)                                   = Node (Node a b) (Node c d)
+-- ip    (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))     (Leaf 0)                                                     =  ip (Node (Leaf a) (Leaf c) )  (Node (Leaf b) (Leaf d) ) 
+-- ip    (Node a b)                                                   tree                                                     =  Node (ip a tree) (ip b tree)
+
+
+-- entrar entrar quando achar grupo de 4 leaf retornar grupo de 2 leaf - somente impares -
+ip :: Tree                                                      -> Tree                                             -> Tree
+
+ip    (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))     (Leaf 0)                                         =  ip    Node (Leaf a) (Leaf c)
+ip    (Node a b)                                                   (Leaf 0)                                         =  Node (ip a (Node x)) (ip b (Node x))
+
+
+-- cip :: Tree            -> Tree
+
+-- cip    (Node (Leaf a) (Leaf b))        = Node (ccip a ) (ccip b )
+-- cip    (Node a b)                      = Node (cip a ) (cip b)
+
+-- ccip :: Tree            -> Tree           -> Tree
+-- ccip    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+------------------------------ # meme # ------------------------------
+
+vv :: Tree -> Tree
+vv tree = invcentro2 (invcentro2 tree (Leaf 1)) (Leaf 2)
 
 
 invcentro2 :: Tree                                 -> Tree            -> Tree
 invcentro2  (Node a b )                            (Node c d )        =  Node     (Node a c)     (Node  b d)
 invcentro2  (Node (Node a b)  (Node aa bb) )       (Leaf 1)           = invcentro2 (invcentro2 (Node a b) (Leaf 1) )  (invcentro2 (Node aa bb) (Leaf 1) )
-invcentro2  (Node a b)                             (Leaf 2)           = Node (vv a) (vv b) 
+invcentro2  (Node a b)                             (Leaf 2)           = Node (vv a) (vv b)
 invcentro2   a                                     _                  = a
 
 
