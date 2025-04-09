@@ -213,14 +213,15 @@ invcentro    (Node a b )    (Node c d )        =  Node     (Node a c)     (Node 
 
 
 -- entrar entrar quando achar grupo de 4 leaf retornar grupo de 2 leaf - somente impares -
-ip :: Tree                                                      -> Tree                                             -> Tree
+ip :: Tree           -> Tree                                                      -> Tree            -> Tree
 
-ip    (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))     (Leaf 0)                                         =  ip    Node (Leaf a) (Leaf c)
-ip    (Node a b)                                                   (Leaf 0)                                         =  Node (ip a (Node x)) (ip b (Node x))
+ip    original       (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))     (Leaf 0)           =  ip    original  original  (Node (Leaf b) (Leaf d))
+ip    original       (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))     (Node x y)         =  ip    original  
+ip    original       (Node a b)                                                   x                  =  Node (ip original a x) (ip original b x)
 
 
--- cip :: Tree            -> Tree
-
+cip :: Tree            -> Tree
+cip    original        = ip original original (Leaf 0)
 -- cip    (Node (Leaf a) (Leaf b))        = Node (ccip a ) (ccip b )
 -- cip    (Node a b)                      = Node (cip a ) (cip b)
 
