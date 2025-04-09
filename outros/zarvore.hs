@@ -184,33 +184,9 @@ invcentro    (Node a b )    (Node c d )        =  Node     (Node a c)     (Node 
 
 --------------------- # resolução 7 linhas 2 funções # ---------------------
 
--- eic :: Tree                     -> Tree                    -> Tree
--- --caso esteja 
--- eic (Node (Leaf a) (Leaf b))    (Node (Leaf c) (Leaf d))   = Node (Node (Leaf a) (Leaf c)) (Node (Leaf b) (Leaf d))
-
-
--- e2 :: Tree -> Tree
--- e2 (Node (Node a b)  (Node aa bb) )     = invcentro (e (Node a b))  (e (Node aa bb))
--- e2 a = a
--- eic 
--- eic
--- m :: Tree           -> Tree
--- m  (Node a b)        = Node (m (e a) ) (m (e b))
--- m  tree              = tree
-
-
-
 -- preciso fazer uma função que pos si mesma 
 -- recebe uma arvore e  retorna ela mesma com posições impares remanejadas para serem as primeiras
 -- e posições pares ficam em ultima posição. 
-
-
-
--- ip :: Tree                                                      -> Tree                                             -> Tree
--- ip    (Node a b)                                                   (Node c d)                                   = Node (Node a b) (Node c d)
--- ip    (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))     (Leaf 0)                                                     =  ip (Node (Leaf a) (Leaf c) )  (Node (Leaf b) (Leaf d) ) 
--- ip    (Node a b)                                                   tree                                                     =  Node (ip a tree) (ip b tree)
-
 
 -- entrar entrar quando achar grupo de 4 leaf retornar grupo de 2 leaf - somente impares -
 ip ::         Tree                                                         -> Tree            -> Tree
@@ -219,25 +195,13 @@ ip           (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))     (Leaf 
 ip           (Node a b)                                                   (Leaf 0)           =    Node (ip  a (Leaf 0)) (ip  b (Leaf 0)) 
 ip           (Leaf 0)     (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))           =    (Node (Leaf b) (Leaf d))
 ip           (Leaf 0)                                                     (Node a b)         =    Node (ip  (Leaf 0) a) (ip  (Leaf 0) b) 
--- ip           a                                                             b                 =    Node (     (ip (Node a b) (Leaf 0))) (     (ip (Leaf 0) (Node a b) ))
--- ip          a   b = Node a b
--- ip           (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))     (Node x y)         =  ip    original  
--- ip           (Node a b)                                                   _                  =  Node (Node (ip  a (Leaf 0)) (ip  b (Leaf 0))) (Node (ip   (Leaf 0) a) (ip  (Leaf 0) b)) 
-
 
 
 
 cip :: Tree                                                       -> Tree
-
 cip    (Node (Node (Leaf a) (Leaf b)) (Node (Leaf c) (Leaf d)))    = (Node (Node (Leaf a) (Leaf c)) (Node (Leaf b) (Leaf d)))
 cip    (Node (Node a b)  (Node aa bb) )                            = Node(cip (ip (Node (Node a b)  (Node aa bb) ) (Leaf 0))) (cip (ip (Leaf 0) (Node (Node a b)  (Node aa bb) ) ))
--- cip    a                                                           = a
--- cip    (Node a b)        = Node (     (ip (Node a b) (Leaf 0))) (     (ip (Leaf 0) (Node a b) ))
--- cip    (Node (Leaf a) (Leaf b))        = Node (ccip a ) (ccip b )
--- cip    (Node a b)                      = Node (cip a ) (cip b)
-
--- ccip :: Tree            -> Tree           -> Tree
--- ccip    
+cip    a                                                           = a
 
 
 
