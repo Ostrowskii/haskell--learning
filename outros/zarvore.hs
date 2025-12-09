@@ -221,6 +221,10 @@ cip    a                                                           = a
 
 
 ------------------------------ # meme # ------------------------------
+-- para iniciar digite
+-- cd outros 
+-- ghci zarvore.hs 
+-- ctrl +d para sair do ghci
 
 vv :: Tree -> Tree
 vv tree = invcentro2 (invcentro2 tree (Leaf 1)) (Leaf 2)
@@ -231,6 +235,22 @@ invcentro2  (Node a b )                            (Node c d )        =  Node   
 invcentro2  (Node (Node a b)  (Node aa bb) )       (Leaf 1)           = invcentro2 (invcentro2 (Node a b) (Leaf 1) )  (invcentro2 (Node aa bb) (Leaf 1) )
 invcentro2  (Node a b)                             (Leaf 2)           = Node (vv a) (vv b)
 invcentro2   a                                     _                  = a
+
+
+
+------------------------------ # organizado # ------------------------------
+-- essa é a mesma da de cima só q bonito
+
+functionOne :: Tree -> Tree
+functionOne tree = functionTwo (functionTwo tree (Leaf 1)) (Leaf 2)
+
+
+functionTwo :: Tree                                 -> Tree            -> Tree
+functionTwo  (Node a b )                            (Node c d )        =  Node     (Node a c)     (Node  b d)
+functionTwo  (Node (Node a b)  (Node aa bb) )       (Leaf 1)           = functionTwo (functionTwo (Node a b) (Leaf 1) )  (functionTwo (Node aa bb) (Leaf 1) )
+functionTwo  (Node a b)                             (Leaf 2)           = Node (functionOne a) (functionOne b)
+functionTwo   a                                     _                  = a
+
 
 
 ------------------------------ # lixinhos # ------------------------------

@@ -13,7 +13,6 @@ itn 0 = N_0
 itn n | n > 0 = Suc (itn (n - 1))
              | otherwise = error "Número negativo não pode ser convertido para Nat"
 ---------------------------------------------
--- novo modelo taelin
 -- (ValorLista Nada)                                      que é o vazio [nada]
 -- (L (ValorLista (Nat 1)) (ValorLista (Nat 2) Nada)      com um ou mais [1,2 nada] [1 nada]
 ---------------------------------------------
